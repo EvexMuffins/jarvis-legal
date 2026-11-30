@@ -18,29 +18,76 @@
 </head>
 <body>
 <h1>Privacy Policy — Jarvis</h1>
-<p class="muted">Last updated: October 31, 2026</p>
+<p class="muted">Last updated: November 30, 2026</p>
 
-<p>This policy explains what data Jarvis, a self-hosted Discord music bot, processes when you use it.</p>
+<p>This policy explains what data Jarvis, a self-hosted general-purpose Discord bot (music, moderation and community tools), processes and stores when you use it or when it is added to a server you are in. It is run as a hobby project by an individual developer.</p>
 
 <h2>1. What data is processed</h2>
-<p>To function, Jarvis reads the Discord messages and slash commands you send it (such as song requests or playback controls), and your voice channel connection state, in order to play and control audio. This data is used only to carry out your command in real time.</p>
+<p>Jarvis receives events from Discord for the servers it has been added to. Depending on which features a server's administrators have switched on, this can include:</p>
+<ul>
+  <li>commands, buttons and menus you use with Jarvis (for example song requests, reminders, suggestions, giveaway entries);</li>
+  <li>your Discord user ID, username, display name, avatar, roles, join date and membership of a server (for example to welcome you, give you roles, show <code>/userinfo</code>, or log joins and leaves);</li>
+  <li>the text of messages, but only where a feature needs it: text commands that start with the server's command prefix, and, if a server administrator turns on logging or tickets, message edits and deletes and the conversation inside a ticket;</li>
+  <li>your voice channel connection state, to play audio, and to log voice joins and leaves if logging is on;</li>
+  <li>how many messages you send, if levels are switched on (the content of the message is not used for levels).</li>
+</ul>
 
 <h2>2. What is stored</h2>
-<p>Jarvis does not maintain a database of user messages, listening history, or personal information. Any data it processes (such as the current queue or playback state) is held in memory only, for as long as it's needed to operate, and is cleared when the bot restarts or the session ends.</p>
+<p>Most of Jarvis's work happens in memory. The following is written to files on the server that hosts Jarvis, separately for each Discord server:</p>
+<ul>
+  <li><strong>Server settings:</strong> channel and role IDs, volume, command prefix, and the texts that administrators configure (welcome and goodbye messages, scheduled posts, and similar).</li>
+  <li><strong>Play statistics:</strong> how many songs were played, the most played songs (title, artist and source ID), and per person (Discord user ID) how many songs they requested and for how long. Songs are counted after about 10 seconds of listening.</li>
+  <li><strong>Levels:</strong> experience points per user ID, if levels are switched on.</li>
+  <li><strong>Reminders:</strong> your user ID, the server and channel ID, the reminder text and the time. A reminder is deleted once it has been delivered or when you remove it.</li>
+  <li><strong>Sticky roles:</strong> if switched on, the IDs of your roles when you leave a server, kept for up to 90 days so they can be restored if you return.</li>
+  <li><strong>Delayed auto-roles:</strong> your user ID, the role ID and the time, until the role has been given.</li>
+  <li><strong>Giveaways:</strong> the prize, the host and the user IDs of everyone who entered.</li>
+  <li><strong>Suggestions:</strong> the suggestion number, the author's user ID and the user IDs of those who voted. The text of a suggestion is only kept in the Discord message itself.</li>
+  <li><strong>Tickets:</strong> which user has which ticket channel open, until the ticket is closed.</li>
+  <li><strong>Technical logs:</strong> connection information and errors (which can include the title or link of a track that failed to play), kept for up to 7 days.</li>
+</ul>
 
-<h2>3. Third-party sources</h2>
-<p>Jarvis retrieves audio from third-party platforms (such as YouTube and SoundCloud) to fulfil playback requests. Use of those platforms is subject to their own terms and privacy policies.</p>
+<h2>3. Kept in memory only</h2>
+<p>The current queue and playback state are held in memory and are cleared when the bot restarts. In servers where message logging is switched on, Jarvis also keeps the most recent messages (up to 20,000 across all servers) in memory only, so that it can show what an edited or deleted message used to say. This cache is never written to disk and is cleared when the bot restarts.</p>
 
-<h2>4. Data sharing</h2>
-<p>Jarvis does not sell, share, or transmit any user data to third parties beyond what's required to fetch the requested audio.</p>
+<h2>4. Content that Jarvis posts into Discord</h2>
+<p>Event logs, ticket transcripts, suggestions, giveaways and welcome messages are posted into channels of the server itself. They live in Discord, under that server's rules and Discord's own policies, and Jarvis does not keep a separate copy. A ticket transcript contains the last messages of the ticket (author names, message text and attachment file names) and is posted to the log channel the administrators chose. Moderation actions (kick, ban, timeout, purge and similar) are carried out through Discord, and their reasons appear in the server's audit log; Jarvis keeps no separate record of them.</p>
+<p>Server administrators who switch on logging or ticket transcripts are responsible for telling their members.</p>
 
-<h2>5. Hosting</h2>
-<p>Jarvis runs on infrastructure controlled by the developer. No external analytics or tracking services are used.</p>
+<h2>5. Third-party services</h2>
+<p>To provide its features Jarvis sends some of what you type to other services, which have their own terms and privacy policies:</p>
+<ul>
+  <li><strong>Discord</strong>, through which Jarvis operates.</li>
+  <li><strong>YouTube and SoundCloud</strong>, for song searches and audio. The song title or link you request is sent to them, and may be sent through a network connection controlled by the developer.</li>
+  <li><strong>Spotify</strong>: if you post a Spotify link, Jarvis reads the public page of that link to find the track names, then finds the audio on YouTube. No Spotify account or login is involved.</li>
+  <li><strong>Internet radio:</strong> your search words go to the radio-browser.info directory, and the audio is streamed from the station you pick.</li>
+  <li><strong>Open-Meteo</strong>, which receives the place name you enter for <code>/weather</code>.</li>
+  <li><strong>dictionaryapi.dev</strong>, which receives the word you enter for <code>/define</code>.</li>
+  <li><strong>The cloud hosting provider</strong> that runs the server where Jarvis lives.</li>
+</ul>
 
-<h2>6. Changes</h2>
+<h2>6. Data sharing</h2>
+<p>Jarvis does not sell your data, show ads, or use analytics or tracking services. Data is shared only with the services listed above as far as needed for a feature to work, or if the law requires it.</p>
+
+<h2>7. How long data is kept, and deleting it</h2>
+<p>Reminders, delayed auto-roles and open tickets are removed when they are finished, and sticky roles after 90 days. Other stored data (settings, play statistics, levels, giveaway and suggestion records) is kept until it is deleted. Jarvis does not delete a server's data automatically when it is removed from the server. You can ask the developer to delete the data that belongs to you, or to a whole server, by contacting them on Discord.</p>
+
+<h2>8. Your choices</h2>
+<ul>
+  <li>Server administrators can switch features off (for example <code>/logging off</code>, <code>/levelconfig off</code>, <code>/stickyroles off</code>, <code>/welcome off</code>) or remove Jarvis from the server.</li>
+  <li>You can ask the developer what is stored about you, and ask for it to be corrected or deleted. If you are in the EU or EEA these are also rights you have under data protection law.</li>
+</ul>
+
+<h2>9. Children</h2>
+<p>Jarvis is not aimed at children. Discord requires its users to be at least 13 years old (higher in some countries), and Jarvis does not knowingly collect data from anyone younger.</p>
+
+<h2>10. Hosting and security</h2>
+<p>Jarvis runs on a cloud server rented and controlled by the developer, and only the developer has access to the stored files. No system is perfectly secure, so this cannot be guaranteed.</p>
+
+<h2>11. Changes</h2>
 <p>This policy may be updated from time to time. Continued use of Jarvis after changes means you accept the updated policy.</p>
 
-<h2>7. Contact</h2>
-<p>Questions can be directed to the developer via Discord.</p>
+<h2>12. Contact</h2>
+<p>Questions and requests can be directed to the developer via Discord.</p>
 </body>
 </html>
